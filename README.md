@@ -9,4 +9,4 @@
 - `shoot.mjs`: photographs and tests both pages.
 - Fonts: TeX Gyre Pagella (GUST Font License) and Inter (OFL).
 
-Online: https://tonylampada.github.io/aimeros-site/. Every push to `main` publishes it (`.github/workflows/pages.yml`).
+Online: https://aimeros.dev/ (GitHub Pages; the domain is in Route 53). Every push to `main` publishes it (`.github/workflows/pages.yml`).

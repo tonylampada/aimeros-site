@@ -1,0 +1,2 @@
+{ "id": "recipes", "name": "Recipes", "version": "1.0.0", "icon": "book", "description": "A made-up plugin, for the site's picture of one you ask for",
+  "contributes": { "views": { "recipes": { "title": "Recipes", "description": "Recipes" } } } }

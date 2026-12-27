@@ -1,0 +1,30 @@
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); align-items: center; gap: 56px; min-height: 100svh; padding: 104px 0 64px var(--pad); overflow: hidden; }
+.hero h1 { font-size: clamp(46px, 5vw, 80px); line-height: 1; }
+.hero p { max-width: 38ch; margin: 26px 0 30px; color: var(--ink); font-size: 19px; }
+
+.hs { display: grid; grid-template-columns: 300px minmax(0, 1fr); height: 556px; overflow: hidden; border-radius: 16px 0 0 16px; background: var(--bg); color: var(--fg); box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 30px 100px rgb(0 0 0 / .6); font: 15px/1.5 var(--sans); }
+.hero .hs p { max-width: none; margin: 0; color: inherit; font-size: inherit; } .hs svg { width: 17px; height: 17px; flex: none; }
+.hs-tabs { display: flex; align-items: flex-end; height: 48px; padding: 0 10px; border-bottom: 1px solid var(--line-2); background: var(--bg-2); }
+.hs-tabs span { display: flex; align-items: center; gap: 8px; height: 39px; margin-bottom: -1px; padding: 0 14px; border: 1px solid var(--line-2); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--bg); font-size: 14px; white-space: nowrap; }
+.hs-chat { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--line-2); }
+.hs-talk { display: grid; align-content: end; flex: 1; gap: 16px; padding: 18px; }
+.hs-me { justify-self: end; max-width: 94%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); }
+.hs-me em { display: flex; align-items: center; gap: 6px; width: max-content; margin-bottom: 6px; padding: 2px 8px; border: 1px solid var(--acc); border-radius: 7px; color: var(--acc); font-size: 13px; font-style: normal; } .hs-me em svg { width: 14px; height: 14px; }
+.hs-box { display: flex; align-items: center; justify-content: space-between; margin: 0 12px 12px; padding: 8px 8px 8px 16px; border: 1px solid var(--line-2); border-radius: 18px; background: var(--surface); color: var(--fg-3); } .hs-box i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--acc); color: var(--bg); }
+.hs-pane { display: flex; flex-direction: column; min-width: 0; }
+.hs-bar { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--line-2); color: var(--fg-2); font-size: 13px; } .hs-bar code { flex: 1; padding: 0; background: none; color: inherit; font-size: 13px; } .hs-bar b { color: var(--ok); font-size: 11px; }
+
+.hs-app { flex: 1; min-height: 0; padding: 22px 24px; background: #f6efe2; color: #33231a; }
+.hs-app header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; } .hs-app header b { font: 400 32px/1 var(--serif); } .hs-app header span { color: #7b6757; } .hs-app time { margin-left: auto; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hs-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.hs-cols > div { display: grid; align-content: start; gap: 10px; }
+.hs-app h4 { display: flex; justify-content: space-between; margin: 0; padding-bottom: 7px; border-bottom: 2px solid #33231a; font: 600 14px/1.4 var(--sans); } .hs-app h4 span { color: #7b6757; font-weight: 400; }
+.hs-card { display: grid; padding: 11px 13px; border-radius: 10px; background: #fffdf8; font-size: 14px; } .hs-card b { font-size: 16px; line-height: 1.35; } .hs-card span { color: #7b6757; }
+.hero .hs-card small { display: flex; justify-content: space-between; margin: 0; color: #7b6757; font-size: 13px; } .hs-card em { font-style: normal; font-weight: 600; }
+.hs-card[data-late] { background: #bb3a22; color: #fff; } .hs-card[data-late] span, .hero .hs-card[data-late] small { color: #ffe3da; }
+
+@media (max-width: 1180px) and (min-width: 861px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 44px; min-height: 0; } .hero p { max-width: 52ch; } }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 34px; padding: 76px var(--pad) 24px; } .hero h1 { font-size: 50px; } .hero p { margin: 16px 0 0; font-size: 17px; line-height: 1.5; }
+  .hs-fit { height: calc(556px * var(--fit)); margin: 0 -10px; } .hs { width: 800px; border-radius: 22px; transform: scale(var(--fit)); transform-origin: 0 0; }
+}

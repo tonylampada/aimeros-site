@@ -1,0 +1,85 @@
+@font-face { font-family: Pagella; src: url(./fonts/pagella-regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: InterV; src: url(./fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --night: #02041a; --ink: #f4ecdc; --ink-2: #b9b4b4; --gold: #f3bf60; --rule: rgb(243 191 96 / .26);
+  --serif: Pagella, "Palatino Linotype", Palatino, serif; --sans: InterV, -apple-system, "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; --pad: clamp(20px, 5vw, 72px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-snap-type: y proximity; background: var(--night); -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: hidden; color: var(--ink); background: var(--night); font: 18px/1.6 var(--sans); }
+img { display: block; max-width: 100%; }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+svg .f { fill: currentColor; stroke: none; }
+h1, h2 { margin: 0; font-family: var(--serif); font-weight: 400; letter-spacing: -.022em; text-wrap: balance; }
+h1 { font-size: clamp(52px, 7.2vw, 112px); line-height: .98; }
+h2 { font-size: clamp(38px, 5vw, 72px); line-height: 1.04; }
+h3 { margin: 0 0 8px; font: 400 clamp(23px, 2vw, 28px)/1.2 var(--serif); text-wrap: balance; }
+p { margin: 0 0 1em; color: var(--ink-2); text-wrap: pretty; }
+main code { font: .88em var(--mono); color: var(--ink); }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 52px; padding: 0 24px; border: 1px solid var(--rule); border-radius: 999px; font-size: 17px; font-weight: 550; text-decoration: none; transition: background .2s, border-color .2s; }
+.btn svg { width: 19px; height: 19px; }
+.btn:hover { border-color: var(--gold); }
+.btn.gold { border-color: var(--gold); background: var(--gold); color: #1a1204; } .btn.gold:hover { background: #ffd282; }
+
+.nav { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: 68px; padding: 0 var(--pad); background: rgb(2 4 26 / .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.nav img { height: 30px; }
+.nav nav { display: flex; align-items: center; gap: 30px; font-size: 16px; } .nav nav a { text-decoration: none; } .nav nav a:hover { color: var(--gold); }
+.gh-link { display: flex; align-items: center; gap: 6px; } .gh-link svg { width: 15px; height: 15px; }
+
+/* Scrolling settles on the start of a section: always for a finger, only when near one for a wheel, which would otherwise be pulled back at every notch. */
+@media (pointer: coarse) { html { scroll-snap-type: y mandatory; } }
+main > section { scroll-snap-align: start; } footer { scroll-snap-align: end; }
+#film { display: grid; align-content: center; min-height: 100svh; padding-top: 88px; padding-bottom: 28px; }
+
+/* As large as fits in the window, whole. */
+.film { position: relative; display: block; width: min(100%, (100svh - 190px) * 16 / 9); margin: 0 auto; aspect-ratio: 16/9; overflow: hidden; border-radius: 20px; background: #02041a; box-shadow: 0 0 0 1px rgb(255 255 255 / .12); }
+.film img { width: 100%; height: 100%; object-fit: cover; }
+.film span { position: absolute; left: 50%; bottom: 7%; translate: -50%; display: flex; align-items: center; gap: 11px; height: 60px; padding: 0 28px 0 21px; border-radius: 999px; background: var(--gold); color: #1a1204; font-size: 19px; font-weight: 600; white-space: nowrap; box-shadow: 0 10px 40px rgb(2 4 26 / .6); transition: background .2s; } .film span svg { width: 24px; height: 24px; } .film:hover span { background: #ffd282; }
+.try { margin: 18px 0 0; text-align: center; font-size: 16px; } .try a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; text-decoration: none; } .try a:hover { color: var(--gold); } .try svg { width: 16px; height: 16px; }
+
+
+/* A card is as large as leaves its words and the buttons in the window. */
+#plugins { --card: min(1040px, 100vw - 2 * var(--pad), (100svh - 372px) * 1.515); display: flex; flex-direction: column; justify-content: center; gap: 20px; min-height: 100svh; padding: 84px 0 16px; }
+#plugins h2 { padding: 0 var(--pad); font-size: clamp(32px, 3.6vw, 52px); text-align: center; }
+.pl-track { display: flex; gap: 28px; margin: 0; padding: 2px calc((100% - var(--card)) / 2); overflow-x: auto; list-style: none; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; position: relative; } .pl-track::-webkit-scrollbar { display: none; }
+.pl-track li { flex: 0 0 var(--card); scroll-snap-align: center; scroll-snap-stop: always; opacity: .35; transition: opacity .5s; } .pl-track li[data-on] { opacity: 1; } .pl-track li:not([data-on]) { cursor: pointer; }
+.pl-track img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px rgb(255 255 255 / .14); }
+.pl-track li > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); align-items: start; gap: 6px 24px; min-height: 84px; padding: 20px 4px 0; }
+.pl-track h3 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 28px; white-space: nowrap; } .pl-track h3 svg { width: 25px; height: 25px; color: var(--gold); } .pl-track p { margin: 0; padding-top: 5px; font-size: 17px; line-height: 1.5; } .pl-track p a:hover { color: var(--gold); }
+.pl-nav { display: flex; align-items: center; justify-content: center; gap: 14px; } .pl-nav > div { display: flex; }
+.pl-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; } .pl-btn:hover { background: rgb(255 255 255 / .08); } .pl-btn:disabled { opacity: .3; } .pl-btn svg { width: 21px; height: 21px; }
+.pl-dot { display: grid; place-items: center; height: 44px; padding: 0 5px; } .pl-dot i { width: 9px; height: 9px; overflow: hidden; border-radius: 9px; background: rgb(255 255 255 / .28); transition: width .35s; } .pl-dot[aria-current] i { width: 46px; }
+.pl-dot b { display: block; height: 100%; border-radius: 9px; background: var(--gold); } .pl-dot b[data-play] { animation: pl-fill 7s linear both; } @keyframes pl-fill { from { transform: translateX(-100%); } }
+
+.demo { display: flex; flex-direction: column; height: 100svh; }
+.demo header { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 16px; height: 56px; padding: 0 20px; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.demo header a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: none; } .demo header svg { width: 18px; height: 18px; } .demo header p { margin: 0; } .demo header .btn { min-height: 0; height: 38px; padding: 0 20px; font-size: 15px; }
+.demo main { flex: 1; min-height: 0; padding: 14px 20px 20px; } .demo .desk-wrap { display: flex; flex-direction: column; height: 100%; }
+.demo .tries { flex: none; margin-bottom: 14px; } .demo .desk { flex: 1; height: auto; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+
+.install { position: relative; padding: 88px 0 60px; text-align: center; }
+.install > img { width: min(620px, 88%, 46svh); margin: 0 auto 20px; }
+.install .wrap { position: relative; max-width: 940px; } .install h2 + p { margin: 20px 0 32px; color: var(--ink); }
+.prompt { padding: 26px; border: 1px solid var(--rule); border-radius: 20px; background: rgb(8 11 36 / .94); }
+.install pre { margin: 0 0 24px; color: var(--ink); font: 17px/1.65 var(--mono); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
+.install details { margin-top: 26px; text-align: left; } .install summary { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; list-style: none; cursor: pointer; } .install summary::-webkit-details-marker { display: none; } .install summary svg { width: 19px; height: 19px; }
+.install details[open] { padding: 0 26px 14px; border-radius: 20px; background: rgb(8 11 36 / .94); } .install details[open] summary { margin-bottom: 14px; } .install details[open] summary svg { rotate: 180deg; }
+.install details pre { font-size: 15px; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; padding: 34px var(--pad) 44px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 16px; } footer img { height: 26px; } footer a { margin-left: auto; padding: 10px 0; }
+
+@media (max-width: 860px) {
+  body { font-size: 17px; } .nav { height: 60px; } .nav img { height: 25px; } .nav nav a:not(.gh-link) { display: none; }
+  #film { padding-top: 72px; } .film { width: min(100%, (100svh - 170px) * 16 / 9); border-radius: 16px; } .film span { height: 52px; font-size: 17px; }
+  .pl-track li > div { grid-template-columns: minmax(0, 1fr); padding-top: 14px; } .pl-track p { padding-top: 0; } #plugins { --card: min(100vw - 2 * var(--pad), (100svh - 420px) * 1.515); }
+  .demo header { padding: 0 14px; } .demo header p { display: none; } .demo main { padding: 12px 14px 14px; } .demo .tries { margin: 0 -14px 12px; padding: 0 14px; }
+  .install { padding: 80px 0 70px; } .prompt { padding: 18px; } .prompt .btn { width: 100%; } .install pre { font-size: 13px; } .install details pre { font-size: 12.5px; } .install details[open] { padding: 0 18px 8px; }
+}
+/* On a phone the picture is an upright one. */
+@media (max-width: 600px) { #plugins { --card: calc(100vw - 56px); gap: 10px; padding-top: 72px; } #plugins h2 { font-size: 26px; } .pl-track { gap: 12px; } .pl-track img { height: min(var(--card) * 1.4, 100svh - 356px); object-fit: cover; object-position: top; } .pl-track li > div { min-height: 142px; align-content: start; gap: 4px; } .pl-track h3 { font-size: 24px; } .pl-track p { font-size: 15.5px; line-height: 1.42; } .pl-arrow { display: none; } }
+@media (max-width: 860px) and (orientation: portrait) { .film { width: min(100%, (100svh - 170px) * 4 / 5); aspect-ratio: 4/5; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

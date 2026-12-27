@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Recipes</title>
+<link rel="stylesheet" href="/assets/aimeros-plugin.css">
+<style>
+body{padding:26px 30px;font-size:16px} header{display:flex;align-items:center;gap:14px;margin-bottom:22px} h1{margin:0;font-size:28px} header span{margin-left:auto}
+.g{display:grid;grid-template-columns:1.15fr 1fr;gap:30px} .pic{height:250px;border-radius:14px;background:#f8d9b0;display:grid;place-items:center} .pic svg{width:210px}
+h2{margin:18px 0 4px;font-size:24px} p{margin:0 0 14px} ol{margin:0;padding-left:22px;line-height:1.75}
+.s{display:flex;align-items:center;gap:14px;margin-bottom:12px} .s b{font-size:22px;min-width:22px;text-align:center} .s button{width:38px;height:38px;padding:0;font-size:20px}
+.i{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)} .i b{font-variant-numeric:tabular-nums} .pri{margin-top:20px;width:100%;height:44px}
+@media(max-width:600px){body{padding:18px}.g{grid-template-columns:1fr;gap:16px}.pic{height:150px}.pic svg{width:130px}h2,ol{display:none}header{margin-bottom:14px}.i{padding:9px 0}}
+</style></head><body>
+<header><h1>Fish tacos</h1><span class="dim">20 min</span></header>
+<div class="g"><div><div class="pic"><svg viewBox="0 0 200 120"><path d="M20 98a80 80 0 0 1 160 0z" fill="#e2a03f"/><path d="M34 98a66 66 0 0 1 132 0z" fill="#f3bf60"/><circle cx="70" cy="34" r="13" fill="#7fae5a"/><circle cx="98" cy="25" r="14" fill="#c8432b"/><circle cx="127" cy="33" r="13" fill="#7fae5a"/><circle cx="85" cy="40" r="10" fill="#fff4df"/><circle cx="113" cy="40" r="10" fill="#fff4df"/><path d="M34 98a66 66 0 0 1 132 0z" fill="#f3bf60"/></svg></div>
+<h2>Steps</h2><ol><li>Salt the fish and squeeze a lime over it.</li><li>Fry it, three minutes a side.</li><li>Warm the tortillas in the same pan.</li><li>Avocado first, then fish, then lime.</li></ol></div>
+<div><div class="s"><button id="m" aria-label="Fewer">−</button><b id="n">4</b><button id="p" aria-label="More">+</button><span class="dim">people</span></div><div id="l"></div><button class="pri">Add to the shopping list</button></div></div>
+<script src="/assets/aimeros-plugin.js"></script>
+<script>
+let n=4; const I=[['White fish',150,' g'],['Tortillas',3,''],['Limes',.5,''],['Avocados',.5,''],['Red cabbage',50,' g']];
+const draw=()=>{document.getElementById('n').textContent=n;document.getElementById('l').innerHTML=I.map(([a,q,u])=>`<div class="i"><span>${a}</span><b>${Math.ceil(q*n)}${u}</b></div>`).join('')};
+document.getElementById('m').onclick=()=>{n=Math.max(1,n-1);draw()};document.getElementById('p').onclick=()=>{n++;draw()};draw();
+</script></body></html>

@@ -49,6 +49,8 @@ main > section { scroll-snap-align: start; } footer { scroll-snap-align: end; }
 /* A card is as large as leaves its words and the buttons in the window. */
 #plugins { --card: min(1040px, 100vw - 2 * var(--pad), (100svh - 372px) * 1.515); display: flex; flex-direction: column; justify-content: center; gap: 20px; min-height: 100svh; padding: 84px 0 16px; }
 #plugins h2 { padding: 0 var(--pad); font-size: clamp(32px, 3.6vw, 52px); text-align: center; }
+.pl-sub { margin: -10px 0 0; padding: 0 var(--pad); text-align: center; color: var(--fg2, inherit); opacity: .75; font-size: 15px; }
+.pl-needs { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 20px; font-size: .8em; vertical-align: 1px; background: color-mix(in srgb, currentColor 10%, transparent); opacity: .85; white-space: nowrap; }
 .pl-track { display: flex; gap: 28px; margin: 0; padding: 2px calc((100% - var(--card)) / 2); overflow-x: auto; list-style: none; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; position: relative; } .pl-track::-webkit-scrollbar { display: none; }
 .pl-track li { flex: 0 0 var(--card); scroll-snap-align: center; scroll-snap-stop: always; opacity: .35; transition: opacity .5s; } .pl-track li[data-on] { opacity: 1; } .pl-track li:not([data-on]) { cursor: pointer; }
 .pl-track img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px rgb(255 255 255 / .14); }

@@ -7,8 +7,8 @@ import { Ico } from './ui'
 
 const REPO = 'https://github.com/tonylampada/aimeros'
 const PROMPT = t(`Install AimerOS on this machine: ${REPO}
-Read the README, install what is missing, start it, and give me the address to open.`, `Instale o AimerOS nesta máquina: ${REPO}
-Leia o README, instale o que faltar, inicie e me passe o endereço para abrir.`)
+Read the README, install what is missing, start it so it keeps running, and open it for me with `aimeros open`. If you can't open a browser here, give me the link it prints.`, `Instale o AimerOS nesta máquina: ${REPO}
+Leia o README, instale o que faltar, deixe rodando e abra para mim com `aimeros open`. Se não der para abrir um navegador daqui, me passe o link que ele imprimir.`)
 
 function CopyPrompt() {
   const [done, setDone] = useState(false)
@@ -80,8 +80,10 @@ const Page = () => (
 curl -fsSL https://releases.herdr.dev/core/install.sh | sh
 
 git clone ${REPO} && cd aimeros
-npm install && npm start`}</pre>
-            <p>{t('Then open', 'Depois abra')} <code>http://127.0.0.1:7330</code>. {t('To use it from your phone, put both on Tailscale.', 'Para usar no celular, ponha os dois no Tailscale.')}</p>
+npm install
+mkdir -p ~/.local/bin && ln -sf "$PWD/bin/aimeros" ~/.local/bin/aimeros
+npm start`}</pre>
+            <p>{t('Then open the link it prints: it pairs this browser. Later, from another terminal:', 'Depois abra o link que ele imprime: ele pareia este navegador. Mais tarde, em outro terminal:')} <code>aimeros open</code>. {t('To use it from your phone, put both on Tailscale.', 'Para usar no celular, ponha os dois no Tailscale.')}</p>
           </details>
         </div>
       </section>

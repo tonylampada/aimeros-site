@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="alternate" hreflang="en" href="https://aimeros.dev/">
+<link rel="alternate" hreflang="pt" href="https://aimeros.dev/pt">
+<!-- A browser in Portuguese goes to the Portuguese page, unless a flag was picked before. vite.config.js drops this from pt.html. -->
+<script>try { var l = localStorage.getItem('lang'); if (l ? l === 'pt' : /^pt/i.test(navigator.language)) location.replace('./pt.html' + location.hash) } catch (e) {}</script>
 <title>AimerOS: sit next to your agents</title>
 <meta name="description" content="The interface I made for the agents I already use: Claude Code, Codex and Antigravity, on your own machine, at your desk or on your phone.">
 <meta name="theme-color" content="#02041a">

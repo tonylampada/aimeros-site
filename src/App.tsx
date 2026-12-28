@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { Desk } from './Desk'
 import { HeroShot } from './HeroShot'
 import { Plugins } from './Plugins'
+import { DEMO, Flags, t } from './lang'
 import { Ico } from './ui'
 
 const REPO = 'https://github.com/tonylampada/aimeros'
-const PROMPT = `Install AimerOS on this machine: ${REPO}
-Read the README, install what is missing, start it, and give me the address to open.`
+const PROMPT = t(`Install AimerOS on this machine: ${REPO}
+Read the README, install what is missing, start it, and give me the address to open.`, `Instale o AimerOS nesta máquina: ${REPO}
+Leia o README, instale o que faltar, inicie e me passe o endereço para abrir.`)
 
 function CopyPrompt() {
   const [done, setDone] = useState(false)
@@ -21,19 +23,19 @@ function CopyPrompt() {
   return (
     <div className="prompt">
       <pre ref={box}>{PROMPT}</pre>
-      <button type="button" className="btn gold" onClick={copy}><Ico n={done ? 'check' : 'copy'} />{done ? 'Copied' : 'Copy the prompt'}</button>
+      <button type="button" className="btn gold" onClick={copy}><Ico n={done ? 'check' : 'copy'} />{done ? t('Copied', 'Copiado') : t('Copy the prompt', 'Copiar o prompt')}</button>
     </div>
   )
 }
 
-// The film has two shapes: wide, and 4:5 for a phone held upright. The one that fits is chosen when it is played.
+// One film for each language, always the wide one, on a phone too.
 function Film() {
-  const [src, setSrc] = useState('')
-  return src
-    ? <video className="film" src={src} controls autoPlay playsInline />
-    : <button type="button" className="film" onClick={() => setSrc(`./film/aimeros-${matchMedia('(max-width: 860px) and (orientation: portrait)').matches ? 'tall' : 'wide'}.mp4`)} aria-label="Play the film, 2 minutes 14, with music">
-        <picture><source media="(max-width: 860px) and (orientation: portrait)" srcSet="./film/poster-tall.webp" /><img src="./film/poster-wide.webp" alt="I built the interface I wanted for my agents." /></picture>
-        <span><Ico n="play" />Play, 2:14</span>
+  const [on, setOn] = useState(false)
+  return on
+    ? <video className="film" src={`./film/v6-${t('en', 'pt')}.mp4`} controls autoPlay playsInline />
+    : <button type="button" className="film" onClick={() => setOn(true)} aria-label={t('Play the film, 2 minutes 14, with music', 'Assistir ao filme, 2 minutos e 14, com música')}>
+        <img src={`./film/v6-${t('en', 'pt')}.webp`} alt={t('I built the interface I wanted for my agents.', 'Fiz a interface que eu queria pros meus agentes.')} />
+        <span><Ico n="play" />{t('Play', 'Assistir')}, 2:14</span>
       </button>
 }
 
@@ -47,21 +49,21 @@ const Page = () => (
   <>
     <header className="nav">
       <a href="#top" aria-label="AimerOS"><img src="./lockup.svg" alt="AimerOS" /></a>
-      <nav><a href="#film">Film</a><a href="#plugins">Plugins</a><a href="#install">Install</a><a href="./demo.html">Demo</a><a href={REPO} className="gh-link">GitHub<Ico n="ext" /></a></nav>
+      <nav><a href="#film">{t('Film', 'Filme')}</a><a href="#plugins">Plugins</a><a href="#install">{t('Install', 'Instalar')}</a><a href={DEMO}>Demo</a><a href={REPO} className="gh-link">GitHub<Ico n="ext" /></a><Flags /></nav>
     </header>
 
     <main id="top">
       <section className="hero">
         <div>
-          <h1>Sit next to your agents.</h1>
-          <p>AimerOS is the interface I made for the agents I already use. You talk on one side, and the work happens in front of you both on the other.</p>
+          <h1>{t('Sit next to your agents.', 'Sente ao lado dos seus agentes.')}</h1>
+          <p>{t('AimerOS is the interface I made for the agents I already use. You talk on one side, and the work happens in front of you both on the other.', 'O AimerOS é a interface que eu fiz pros agentes que já uso. De um lado vocês conversam. Do outro, o trabalho acontece na frente dos dois.')}</p>
         </div>
         <HeroShot />
       </section>
 
-      <section id="film" className="wrap" aria-label="The film">
+      <section id="film" className="wrap" aria-label={t('The film', 'O filme')}>
         <Film />
-        <p className="try"><a href="./demo.html">Or try a demo in your browser<Ico n="chev" /></a></p>
+        <p className="try"><a href={DEMO}>{t('Or try a demo in your browser', 'Ou teste uma demo no navegador')}<Ico n="chev" /></a></p>
       </section>
 
       <Plugins />
@@ -69,22 +71,22 @@ const Page = () => (
       <section id="install" className="install">
         <img src="./img/target.webp" alt="" loading="lazy" />
         <div className="wrap">
-          <h2>Your agent can install it.</h2>
-          <p>Paste this into Claude Code or Codex, on the machine where your agents run.</p>
+          <h2>{t('Your agent can install it.', 'Seu agente instala pra você.')}</h2>
+          <p>{t('Paste this into Claude Code or Codex, on the machine where your agents run.', 'Cole isto no Claude Code ou no Codex, na máquina onde seus agentes rodam.')}</p>
           <CopyPrompt />
-          <details><summary>I'd rather do it by hand<Ico n="chevdown" /></summary>
-            <p>You need Node 22.9 or newer, and Claude Code or Codex. On Linux, also python3, make and g++.</p>
-            <pre>{`# herdr-core runs the terminals that AimerOS shows
+          <details><summary>{t("I'd rather do it by hand", 'Prefiro instalar na mão')}<Ico n="chevdown" /></summary>
+            <p>{t('You need Node 22.9 or newer, and Claude Code or Codex. On Linux, also python3, make and g++.', 'Você precisa do Node 22.9 ou mais novo, e do Claude Code ou do Codex. No Linux, também de python3, make e g++.')}</p>
+            <pre>{`# ${t('herdr-core runs the terminals that AimerOS shows', 'o herdr-core roda os terminais que o AimerOS mostra')}
 curl -fsSL https://releases.herdr.dev/core/install.sh | sh
 
 git clone ${REPO} && cd aimeros
 npm install && npm start`}</pre>
-            <p>Then open <code>http://127.0.0.1:7330</code>. To use it from your phone, put both on Tailscale.</p>
+            <p>{t('Then open', 'Depois abra')} <code>http://127.0.0.1:7330</code>. {t('To use it from your phone, put both on Tailscale.', 'Para usar no celular, ponha os dois no Tailscale.')}</p>
           </details>
         </div>
       </section>
     </main>
-    <footer><img src="./lockup.svg" alt="AimerOS" /><span>Say "Aimer-OS".</span><a href={REPO}>GitHub</a></footer>
+    <footer><img src="./lockup.svg" alt="AimerOS" /><span>{t('Say "Aimer-OS".', 'A pronúncia é "Eimer-OS".')}</span><a href={REPO}>GitHub</a></footer>
   </>
 )
 

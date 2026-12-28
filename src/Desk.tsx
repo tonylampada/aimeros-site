@@ -1,15 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { Claude, Ico, rich, theme } from './ui'
-import { SPACES, type Item, type Msg, type Pane, type Space } from './spaces'
+import { t } from './lang'
+import { SPACES as EN, type Item, type Msg, type Pane, type Space } from './spaces'
+import { SPACES_PT } from './spaces.pt'
 import { THEMES } from './themes.js'
 import './desk.css'
 
+const SPACES = t(EN, SPACES_PT)
 // A small AimerOS that works: spaces, panes, pointing, dictation and themes, with written answers.
 type Live = { chat: (Msg & { key: number })[]; text: Record<string, string>; pane: string; theme: string }
-const LIMIT = "I'm a demo on a web page, so I only know a few lines. Press the target in the pane and pick something, or install the real one and ask me that again."
+const LIMIT = t("I'm a demo on a web page, so I only know a few lines. Press the target in the pane and pick something, or install the real one and ask me that again.", 'Sou uma demo numa página, então só sei algumas falas. Aperte o alvo no painel e escolha alguma coisa, ou instale o de verdade e me pergunte de novo.')
+const THINK = t('What do you think of this one?', 'O que você acha deste aqui?')
 let key = 0
 const fresh = (s: Space): Live => ({ chat: s.chat.map((m) => ({ ...m, key: key++ })), text: {}, pane: s.panes[0].id, theme: s.theme })
-const plain = (t: string) => t.replace(/[*`]/g, '')
+const plain = (s: string) => s.replace(/[*`]/g, '')
 const items = (p: Pane): Item[] => p.kind === 'doc' ? p.groups.flatMap((g) => g.items) : p.kind === 'pr' ? p.lines : p.items
 
 export function Desk() {
@@ -53,7 +57,7 @@ export function Desk() {
   function send(text = draft) {
     const words = text.trim()
     if (work || (!words && !ref)) return
-    push(id, { from: 'me', text: words || 'What do you think of this one?', ref: ref ? ref.label || plain(ref.text) : undefined })
+    push(id, { from: 'me', text: words || THINK, ref: ref ? ref.label || plain(ref.text) : undefined })
     answer(id, ref ? ref.answer : words === space.say ? space.sayAnswer : LIMIT, ref)
     setDraft(''); setRef(null); setMic('off')
   }
@@ -61,7 +65,7 @@ export function Desk() {
     if (mic === 'rec') { const said = spoken.current; setMic('off'); return send(said) }
     if (work) return
     setMic('rec'); setPicking(false); setFace('chat')
-    spoken.current = ref ? 'What do you think of this one?' : space.say
+    spoken.current = ref ? THINK : space.say
     const words = spoken.current.split(' ')
     words.forEach((_, i) => later(() => setDraft(words.slice(0, i + 1).join(' ')), 500 + i * 190))
   }
@@ -71,72 +75,72 @@ export function Desk() {
     later(() => input.current?.focus({ preventScroll: true }), 60)
   }
   const tries: [string, string, () => void][] = [
-    ['target', 'Point at something', () => { setPicking(true); setFace('panes') }],
-    ['mic', 'Talk to it', talk],
-    ['branch', 'Open a pull request', () => {
+    ['target', t('Point at something', 'Aponte alguma coisa'), () => { setPicking(true); setFace('panes') }],
+    ['mic', t('Talk to it', 'Fale com ele'), talk],
+    ['branch', t('Open a pull request', 'Abra um pull request'), () => {
       if (work) return
       go('csv'); setFace('panes')
-      patch('csv', (l) => ({ pane: 'pr', chat: l.pane === 'pr' ? l.chat : [...l.chat, { from: 'me', text: 'Open PR 482.', key: key++ }, { from: 'agent', text: "It's beside you. Point at any line and ask.", key: key++ }] }))
+      patch('csv', (l) => ({ pane: 'pr', chat: l.pane === 'pr' ? l.chat : [...l.chat, { from: 'me', text: t('Open PR 482.', 'Abre o PR 482.'), key: key++ }, { from: 'agent', text: t("It's beside you. Point at any line and ask.", "Está aí do lado. Aponte qualquer linha e pergunte."), key: key++ }] }))
     }],
-    ['tabs', 'Change space', () => { go(SPACES[(SPACES.indexOf(space) + 1) % SPACES.length].id) }],
+    ['tabs', t('Change space', 'Troque de espaço'), () => { go(SPACES[(SPACES.indexOf(space) + 1) % SPACES.length].id) }],
   ]
 
   return (
     <div className="desk-wrap">
-      <div className="tries" role="group" aria-label="Things to try">
-        {tries.map(([icon, label, fn]) => <button key={label} type="button" onClick={fn} aria-pressed={icon === 'target' ? picking : icon === 'mic' ? mic === 'rec' : undefined}><Ico n={icon} />{icon === 'mic' && mic === 'rec' ? 'Send it' : label}</button>)}
+      <div className="tries" role="group" aria-label={t('Things to try', 'Coisas para testar')}>
+        {tries.map(([icon, label, fn]) => <button key={label} type="button" onClick={fn} aria-pressed={icon === 'target' ? picking : icon === 'mic' ? mic === 'rec' : undefined}><Ico n={icon} />{icon === 'mic' && mic === 'rec' ? t('Send it', 'Enviar') : label}</button>)}
       </div>
       <div className="desk" style={theme(live.theme)} data-face={face} data-picking={picking || undefined}>
         <aside className="dk-side">
           <div className="dk-brand"><img src="./mark.svg" alt="" /><b>aimeros</b></div>
-          <div className="dk-cap">Spaces</div>
+          <div className="dk-cap">{t('Spaces', 'Espaços')}</div>
           {SPACES.map((s) => (
             <button key={s.id} type="button" className="dk-space" style={theme(all[s.id].theme)} aria-current={s.id === id || undefined} onClick={() => go(s.id)}>
-              <i>{s.emoji}</i><span><b>{s.name}</b><small data-on={work === s.id || undefined}>{work === s.id ? 'working' : 'ready'}</small></span>
+              <i>{s.emoji}</i><span><b>{s.name}</b><small data-on={work === s.id || undefined}>{work === s.id ? t('working', 'trabalhando') : t('ready', 'pronto')}</small></span>
             </button>
           ))}
-          <label className="dk-theme"><Ico n="palette" /><span>Theme</span>
-            <select value={live.theme} onChange={(e) => patch(id, () => ({ theme: e.target.value }))} aria-label="Theme of this space">
-              {Object.entries(THEMES).map(([k, t]) => <option key={k} value={k}>{(t as { name: string }).name}</option>)}
+          <label className="dk-theme"><Ico n="palette" /><span>{t('Theme', 'Tema')}</span>
+            <select value={live.theme} onChange={(e) => patch(id, () => ({ theme: e.target.value }))} aria-label={t('Theme of this space', 'Tema deste espaço')}>
+              {Object.entries(THEMES).map(([k, v]) => <option key={k} value={k}>{(v as { name: string }).name}</option>)}
             </select>
           </label>
         </aside>
 
         <div className="dk-phonebar">
           <b>{space.emoji} {space.name}</b>
-          <span role="group" aria-label="Show">
-            <button type="button" aria-pressed={face === 'chat'} onClick={() => setFace('chat')} aria-label="Conversation"><Ico n="chat" /></button>
-            <button type="button" aria-pressed={face === 'panes'} onClick={() => setFace('panes')} aria-label="Panes"><Ico n="tabs" />{space.panes.length}</button>
+          <span role="group" aria-label={t('Show', 'Mostrar')}>
+            <button type="button" aria-pressed={face === 'chat'} onClick={() => setFace('chat')} aria-label={t('Conversation', 'Conversa')}><Ico n="chat" /></button>
+            <button type="button" aria-pressed={face === 'panes'} onClick={() => setFace('panes')} aria-label={t('Panes', 'Painéis')}><Ico n="tabs" />{space.panes.length}</button>
           </span>
         </div>
 
-        <section className="dk-chat" aria-label={`Conversation in ${space.name}`}>
+        <section className="dk-chat" aria-label={`${t('Conversation in', 'Conversa em')} ${space.name}`}>
           <div className="dk-tabs"><span className="dk-tab on">{space.agent === 'claude' ? <Claude /> : <Ico n="codex" className="dk-codex" />}<em>{space.tab}</em></span></div>
           <div className="dk-log" ref={log} aria-live="polite">
             {live.chat.map((m) => m.from === 'me'
               ? <div key={m.key} className="dk-me">{m.ref && <span className="dk-ref"><Ico n="target" />{m.ref}</span>}{m.text}</div>
-              : <div key={m.key} className={m.from === 'said' ? 'dk-said' : 'dk-agent'}>{m.from === 'said' && <small>Said</small>}{m.text.split('\n\n').map((p, i) => <p key={i}>{rich(p)}</p>)}</div>)}
-            {work === id && <div className="dk-work"><i /><i /><i /><span>working</span></div>}
+              : <div key={m.key} className={m.from === 'said' ? 'dk-said' : 'dk-agent'}>{m.from === 'said' && <small>{t('Said', 'Falado')}</small>}{m.text.split('\n\n').map((p, i) => <p key={i}>{rich(p)}</p>)}</div>)}
+            {work === id && <div className="dk-work"><i /><i /><i /><span>{t('working', 'trabalhando')}</span></div>}
           </div>
           <form className="dk-dock" data-mic={mic} onSubmit={(e) => { e.preventDefault(); mic === 'rec' ? talk() : send() }}>
-            {ref && <span className="dk-ref"><Ico n="target" /><span>{ref.label || plain(ref.text)}</span><button type="button" onClick={() => setRef(null)} aria-label="Remove"><Ico n="x" /></button></span>}
-            <textarea ref={input} rows={1} value={draft} placeholder={ref ? 'Ask about it, or just send' : `Message ${space.model}...`} aria-label="Message" readOnly={mic === 'rec'}
+            {ref && <span className="dk-ref"><Ico n="target" /><span>{ref.label || plain(ref.text)}</span><button type="button" onClick={() => setRef(null)} aria-label={t('Remove', 'Remover')}><Ico n="x" /></button></span>}
+            <textarea ref={input} rows={1} value={draft} placeholder={ref ? t('Ask about it, or just send', 'Pergunte, ou só envie') : `${t('Message', 'Mensagem para o')} ${space.model}...`} aria-label={t('Message', 'Mensagem')} readOnly={mic === 'rec'}
               onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); mic === 'rec' ? talk() : send() } }} />
             <div className="dk-keys">
               <span className="dk-model">{space.agent === 'claude' ? <Claude /> : <Ico n="codex" className="dk-codex" />}{space.model}</span>
               <span className="dk-wave" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <i key={i} style={{ animationDelay: `${(i * 137) % 700}ms` }} />)}</span>
-              <button type="button" className="dk-mic" onClick={talk} aria-label={mic === 'rec' ? 'Stop and send' : 'Dictate'}><Ico n="mic" /></button>
-              <button type="submit" className="dk-send" aria-label="Send" disabled={!draft.trim() && !ref}><Ico n="up" /></button>
+              <button type="button" className="dk-mic" onClick={talk} aria-label={mic === 'rec' ? t('Stop and send', 'Parar e enviar') : t('Dictate', 'Ditar')}><Ico n="mic" /></button>
+              <button type="submit" className="dk-send" aria-label={t('Send', 'Enviar')} disabled={!draft.trim() && !ref}><Ico n="up" /></button>
             </div>
           </form>
         </section>
 
-        <section className="dk-pane" aria-label={`Panes in ${space.name}`}>
+        <section className="dk-pane" aria-label={`${t('Panes in', 'Painéis em')} ${space.name}`}>
           <div className="dk-tabs">{space.panes.map((p) => (
             <button key={p.id} type="button" className={'dk-tab' + (p === pane ? ' on' : '')} onClick={() => patch(id, () => ({ pane: p.id }))}><Ico n={p.icon} /><em>{p.title}</em></button>
           ))}</div>
-          <div className="dk-addr"><span><Ico n={pane.kind === 'pr' ? 'branch' : 'folder'} />{pane.path}<small>LIVE</small></span>
-            <button type="button" aria-pressed={picking} onClick={() => setPicking(!picking)} aria-label="Point at something"><Ico n="target" /></button></div>
+          <div className="dk-addr"><span><Ico n={pane.kind === 'pr' ? 'branch' : 'folder'} />{pane.path}<small>{t('LIVE', 'AO VIVO')}</small></span>
+            <button type="button" aria-pressed={picking} onClick={() => setPicking(!picking)} aria-label={t('Point at something', 'Apontar alguma coisa')}><Ico n="target" /></button></div>
           <div className="dk-doc" key={id + pane.id}>
             <h4>{pane.h}</h4><p>{pane.lead}</p>
             {pane.kind === 'doc' && pane.groups.map((g) => (
@@ -144,10 +148,10 @@ export function Desk() {
             ))}
             {pane.kind === 'pr' && <div className="dk-diff"><div className="dk-file"><Ico n="code" />{pane.file}<span><b>+3</b><i>-1</i></span></div>
               {pane.lines.map((l) => <Pick key={l.id} {...{ it: l, picking, pick, flash }} k={l.k}><small>{l.n}</small><u>{l.k}</u><code>{l.text}</code></Pick>)}
-              <div className="dk-checks"><Ico n="check" />3 checks passed</div></div>}
+              <div className="dk-checks"><Ico n="check" />{t('3 checks passed', '3 verificações passaram')}</div></div>}
             {pane.kind === 'runs' && <div className="dk-runs">{pane.items.map((r) => <Pick key={r.id} {...{ it: r, picking, pick, flash }}><i data-ok={r.ok} /><b>{r.text}</b><small>{r.when}</small></Pick>)}</div>}
           </div>
-          {picking && <div className="dk-hint" role="status"><Ico n="target" />Pick any line</div>}
+          {picking && <div className="dk-hint" role="status"><Ico n="target" />{t('Pick any line', 'Escolha qualquer linha')}</div>}
         </section>
       </div>
     </div>

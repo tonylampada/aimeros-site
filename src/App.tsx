@@ -7,8 +7,8 @@ import { Ico } from './ui'
 
 const REPO = 'https://github.com/tonylampada/aimeros'
 const PROMPT = t(`Install AimerOS on this machine: ${REPO}
-Read the README, install what is missing, start it so it keeps running, and open it for me with `aimeros open`. If you can't open a browser here, give me the link it prints.`, `Instale o AimerOS nesta máquina: ${REPO}
-Leia o README, instale o que faltar, deixe rodando e abra para mim com `aimeros open`. Se não der para abrir um navegador daqui, me passe o link que ele imprimir.`)
+Read the README, install what is missing, start it so it keeps running, and open it for me with \`aimeros open\`. If you can't open a browser here, give me the link it prints.`, `Instale o AimerOS nesta máquina: ${REPO}
+Leia o README, instale o que faltar, deixe rodando e abra para mim com \`aimeros open\`. Se não der para abrir um navegador daqui, me passe o link que ele imprimir.`)
 
 function CopyPrompt() {
   const [done, setDone] = useState(false)
